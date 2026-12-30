@@ -66,6 +66,8 @@ int main(int argc, char **argv) {
 
   struct Info info = {(uint64_t)buf, mr->rkey, (uint32_t)len};
   struct rdma_conn_param p = {0};
+  p.initiator_depth = 1;
+  p.responder_resources = 1;
   p.private_data = &info;
   p.private_data_len = sizeof(info);
   if (rdma_accept(id, &p))
